@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: tasheeleducation/tasheel-site
+  branch: main
+  base_url: OAUTH_PROXY_URL
+  auth_endpoint: auth
+locale: ar
+media_folder: assets/img/blog
+public_folder: /assets/img/blog
+collections:
+  - name: blog
+    label: المدونة
+    label_singular: مقال
+    folder: content/blog
+    extension: json
+    format: json
+    create: true
+    slug: "{{title_en}}"
+    summary: "{{title_ar}} ({{date}})"
+    sort: "date:desc"
+    fields:
+      - { label: "العنوان (عربي)", name: title_ar, widget: string }
+      - { label: "Title (English) - يُستخدم كرابط المقال، حروف إنجليزية فقط", name: title_en, widget: string }
+      - { label: "التاريخ", name: date, widget: string, hint: "بصيغة 2026-12-05" }
+      - { label: "ملخص قصير (عربي)", name: summary_ar, widget: text }
+      - { label: "Short summary (English)", name: summary_en, widget: text }
+      - { label: "تصنيف ومدة القراءة (عربي)", name: label_ar, widget: string, hint: "مثال: نصائح عملية · 5 دقائق قراءة" }
+      - { label: "Label and reading time (English)", name: label_en, widget: string, hint: "e.g. Practical tips · 5 min read" }
+      - { label: "الكاتب (عربي)", name: byline_ar, widget: string, default: "فريق تسهيل" }
+      - { label: "Byline (English)", name: byline_en, widget: string, default: "Tasheel Team" }
+      - { label: "وصف محركات البحث", name: description, widget: text }
+      - { label: "نص المقال (عربي)", name: body_ar, widget: markdown, hint: "العناوين الفرعية بعلامة ## ، والقوائم المرقمة 1. 2." }
+      - { label: "Article body (English)", name: body_en, widget: markdown }
