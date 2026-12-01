@@ -2,7 +2,7 @@ backend:
   name: github
   repo: tasheeleducation/tasheel-site
   branch: main
-  base_url: https://tasheel-site.pages.dev
+  base_url: https://tasheeleducation.pages.dev
   auth_endpoint: api/auth
 locale: ar
 media_folder: assets/img/blog
