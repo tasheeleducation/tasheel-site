@@ -12,13 +12,13 @@ article.post a { overflow-wrap: anywhere; }
 
 .yt-wrap { margin: 18px 0 26px; }
 .yt-label { margin-bottom: 8px; font-weight: 700; color: var(--blue-dark, #0a3a82); }
-.yt-card, .yt-wrap iframe { position: relative; display: block; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; overflow: hidden; background: #0f1e46; margin: 0 auto; }
-.yt-short .yt-card, .yt-short iframe { max-width: 340px; aspect-ratio: 9 / 16; }
-.yt-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.yt-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(15, 30, 70, .88); box-shadow: 0 4px 16px rgba(0,0,0,.35); }
-.yt-play::after { content: ""; position: absolute; top: 20px; left: 26px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #ffd650; }
-.yt-open { position: absolute; bottom: 10px; right: 10px; background: rgba(15,30,70,.85); color: #ffd650; font: 700 12px/1 Arial, sans-serif; padding: 6px 10px; border-radius: 20px; }
-.yt-card:hover .yt-play { background: #0f1e46; }
+.yt-card, .yt-wrap iframe { position: relative; display: block; width: 100%; max-width: 520px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; overflow: hidden; background: #0f1e46; margin: 0 auto; }
+.yt-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.yt-link { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 520px; margin: 10px auto 0; padding: 9px 12px; border: 1px solid #e3e8f2; border-radius: 10px; text-decoration: none; font-weight: 700; color: var(--blue-dark, #0a3a82); background: #fff; }
+.yt-link:hover { background: #f4f7fc; }
+.yt-play { position: absolute; top: 50%; left: 50%; width: 60px; height: 42px; margin: -21px 0 0 -30px; border-radius: 12px; background: #f00; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.yt-play::after { content: ""; position: absolute; top: 11px; left: 23px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.yt-card:hover .yt-play { background: #c00; }
 
 .related { margin: 40px 0 10px; padding-top: 10px; border-top: 1px solid #e3e8f2; }
 .related h2 { margin: 18px 0 14px; }
