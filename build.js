@@ -13,7 +13,8 @@ function ytBlock(t) {
     `            <a class="yt-card" href="${url}" target="_blank" rel="noopener" data-yt="${id}">\n` +
     `              <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">\n` +
     `              <span class="yt-play" aria-hidden="true"></span>\n` +
-    `              <span class="yt-open">YouTube</span>\n            </a>\n          </div>`;
+    `            </a>\n` +
+    `            <a class="yt-link" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg><span class="lang-ar">افتح على يوتيوب</span><span class="lang-en">Open on YouTube</span></a>\n          </div>`;
 }
 function md(src) {
   const out = []; const blocks = String(src || '').replace(/\r/g, '').split(/\n{2,}/);
