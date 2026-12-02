@@ -17,6 +17,19 @@ export async function onRequestGet({ request, env }) {
   const msg = `authorization:github:${ok ? 'success' : 'error'}:${JSON.stringify(payload)}`;
   const html = `<!doctype html><html><body><script>
 (function () {
+  if (!window.opener) {
+    // No popup parent (common on phones): save the login in the editor's storage and open the editor.
+    var p = ${JSON.stringify(payload)};
+    if (p.token) {
+      var u = JSON.stringify({ token: p.token, backendName: 'github' });
+      localStorage.setItem('netlify-cms-user', u);
+      localStorage.setItem('decap-cms-user', u);
+      location.replace('/admin/');
+    } else {
+      document.body.textContent = 'Login failed. Go back to /admin and try again.';
+    }
+    return;
+  }
   function receive(e) {
     window.opener.postMessage(${JSON.stringify(msg)}, e.origin);
     window.removeEventListener('message', receive, false);
