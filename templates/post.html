@@ -9,6 +9,7 @@
   <meta name="description" content="{{DESC}}">
   <link rel="icon" type="image/png" href="../assets/img/logo-transparent.png">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
 </head>
 <body>
 
@@ -50,6 +51,8 @@
           <span class="lang-en">{{BYLINE_EN}}</span>
         </p>
 
+        {{HERO}}
+
         <div class="lang-ar">
 {{BODY_AR}}
         </div>
@@ -57,6 +60,8 @@
         <div class="lang-en">
 {{BODY_EN}}
         </div>
+
+        {{RELATED}}
 
         <p class="mt-3">
           <a href="../blog.html">
@@ -134,5 +139,19 @@
 </a>
 
 <script src="../assets/js/main.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.yt-card[data-yt]');
+  if (!a) return;
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.setAttribute('allowfullscreen', '');
+  f.title = 'YouTube';
+  a.replaceWith(f);
+  f.parentNode.classList.add('yt-playing');
+});
+</script>
 </body>
 </html>
