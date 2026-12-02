@@ -29,5 +29,6 @@ collections:
       - { label: "الكاتب (عربي)", name: byline_ar, widget: string, default: "فريق تسهيل" }
       - { label: "Byline (English)", name: byline_en, widget: string, default: "Tasheel Team" }
       - { label: "وصف محركات البحث", name: description, widget: text }
+      - { label: "الصورة الرئيسية (اختياري)", name: image, widget: image, required: false }
       - { label: "نص المقال (عربي)", name: body_ar, widget: markdown, hint: "العناوين الفرعية بعلامة ## ، والقوائم المرقمة 1. 2." }
       - { label: "Article body (English)", name: body_en, widget: markdown }
