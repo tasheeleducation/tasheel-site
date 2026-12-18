@@ -50,7 +50,7 @@ a:hover { text-decoration: underline; }
 
 /* ---------- تبديل اللغة: إظهار لغة واحدة فقط ---------- */
 html[lang="ar"] .lang-en { display: none !important; }
-html[lang="en"] .lang-ar { display: none !important; }
+
 
 /* ---------- الترويسة ---------- */
 .site-header {
@@ -337,3 +337,15 @@ form.wa-form textarea:focus {
   .header-inner { justify-content: center; }
   .main-nav ul { justify-content: center; }
 }
+
+/* ---------- إعادة الهيكلة: تليجرام والدورة والشهادات ---------- */
+:root { --telegram: #229ED9; }
+.btn-telegram { background: var(--telegram); color: #fff; }
+.btn-telegram:hover { background: #1b87bb; color: #fff; }
+.btn-group.center { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.course-band { background: var(--blue-light); text-align: center; }
+.course-badge { display: inline-block; background: var(--blue); color: #fff; border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+.testimonial p { font-size: 17px; color: var(--ink); font-weight: 600; }
+.testimonial cite { color: var(--muted); font-size: 14px; font-style: normal; }
+.worksheet-cta { background: var(--cream); border: 1px solid #efe6d2; border-radius: var(--radius); padding: 26px 22px; margin: 34px 0; text-align: center; }
+.worksheet-cta h2 { margin-top: 0; }
