@@ -1,58 +1,8 @@
-/* تسهيل للخدمات التعليمية | Tasheel — السكربت الرئيسي
-   يتولى: تبديل اللغة (عربي/إنجليزي) مع حفظ الاختيار،
-   ونموذج التواصل الذي يفتح واتساب برسالة جاهزة. */
-
+/* تسهيل للخدمات التعليمية — السكربت الرئيسي (واجهة عربية) */
 (function () {
   "use strict";
-
-  var STORAGE_KEY = "tasheel-lang";
-
-  function applyLang(lang) {
-    document.documentElement.setAttribute("lang", lang);
-    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    document.title = document.documentElement.getAttribute(
-      lang === "ar" ? "data-title-ar" : "data-title-en"
-    ) || document.title;
-    document.querySelectorAll(".lang-switch").forEach(function (btn) {
-      btn.textContent = lang === "ar" ? "English" : "عربي";
-      btn.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
-    });
-    // عناصر select لا تقبل لغتين داخلها، فنبدّل نصوص خياراتها من سمات البيانات
-    document.querySelectorAll("option[data-ar]").forEach(function (opt) {
-      opt.textContent = opt.getAttribute("data-" + lang);
-    });
-    document.querySelectorAll("input[data-placeholder-ar], textarea[data-placeholder-ar]").forEach(function (el) {
-      el.setAttribute("placeholder", el.getAttribute("data-placeholder-" + lang));
-    });
-  }
-
-  function currentLang() {
-    return document.documentElement.getAttribute("lang") === "en" ? "en" : "ar";
-  }
-
-  function toggleLang() {
-    var next = currentLang() === "ar" ? "en" : "ar";
-    try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
-    applyLang(next);
-  }
-
-  // اللغة الافتراضية: العربية. أولوية: معامل ?lang= ثم اختيار الزائر المحفوظ.
-  var saved = "ar";
-  try {
-    var qp = new URLSearchParams(location.search).get("lang");
-    if (qp === "en" || qp === "ar") {
-      saved = qp;
-      try { localStorage.setItem(STORAGE_KEY, qp); } catch (e) {}
-    } else {
-      saved = localStorage.getItem(STORAGE_KEY) || "ar";
-    }
-  } catch (e) {}
-  applyLang(saved === "en" ? "en" : "ar");
-
-  document.querySelectorAll(".lang-switch").forEach(function (btn) {
-    btn.addEventListener("click", toggleLang);
-  });
-
+  document.documentElement.setAttribute("lang", "ar");
+  document.documentElement.setAttribute("dir", "rtl");
   // أيقونات SVG خفيفة تُحقن في عناصر data-icon (تظهر حتى بدون خطوط إيموجي)
   var ICONS = {
     research: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
@@ -78,17 +28,12 @@
   if (form) {
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var lang = currentLang();
       var name = form.querySelector("[name=name]").value.trim();
       var select = form.querySelector("[name=service]");
       var service = select.options[select.selectedIndex].textContent.trim();
       var message = form.querySelector("[name=message]").value.trim();
       var text;
-      if (lang === "ar") {
-        text = "مرحباً، أنا " + name + ".\nأرغب بالاستفسار عن: " + service + "\n\n" + message;
-      } else {
-        text = "Hello, I'm " + name + ".\nI'd like to ask about: " + service + "\n\n" + message;
-      }
+      text = "مرحباً، أنا " + name + ".\nأرغب بالاستفسار عن: " + service + "\n\n" + message;
       var url = "https://wa.me/966581814451?text=" + encodeURIComponent(text);
       window.open(url, "_blank", "noopener");
     });

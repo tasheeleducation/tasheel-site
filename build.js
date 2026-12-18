@@ -14,7 +14,7 @@ function ytBlock(t) {
     `              <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">\n` +
     `              <span class="yt-play" aria-hidden="true"></span>\n` +
     `            </a>\n` +
-    `            <a class="yt-link" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg><span class="lang-ar">افتح على يوتيوب</span><span class="lang-en">Open on YouTube</span></a>\n          </div>`;
+    `            <a class="yt-link" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>افتح على يوتيوب</a>\n          </div>`;
 }
 function md(src) {
   const out = []; const blocks = String(src || '').replace(/\r/g, '').split(/\n{2,}/);
@@ -46,34 +46,31 @@ const icon = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke
 for (const p of posts) {
   const others = posts.filter(o => o.slug !== p.slug).slice(0, 3);
   const related = others.length ? `<section class="related">
-          <h2><span class="lang-ar">اقرأ أيضاً</span><span class="lang-en">Read also</span></h2>
+          <h2>اقرأ أيضاً</h2>
           <div class="related-grid">
 ` + others.map(o => `            <a class="rel-card" href="${o.slug}.html">
               <span class="rel-thumb">${o.image ? `<img src="${imgSrc(o)}" alt="" loading="lazy">` : icon}</span>
-              <span class="rel-title"><span class="lang-ar">${esc(o.title_ar)}</span><span class="lang-en">${esc(o.title_en)}</span></span>
+              <span class="rel-title">${esc(o.title_ar)}</span>
             </a>`).join('\n') + `
           </div>
         </section>` : '';
   fs.writeFileSync(`dist/blog/${p.slug}.html`, fill(postTpl, {
     HERO: p.image ? `<img class="post-hero" src="${imgSrc(p)}" alt="${esc(p.title_ar)}">` : '', RELATED: related,
-    TITLE_AR: esc(p.title_ar), TITLE_EN: esc(p.title_en), DESC: esc(p.description || ''),
-    BYLINE_AR: esc(p.byline_ar || 'فريق تسهيل'), BYLINE_EN: esc(p.byline_en || 'Tasheel Team'),
-    BODY_AR: md(p.body_ar), BODY_EN: md(p.body_en) }));
+    TITLE_AR: esc(p.title_ar), DESC: esc(p.description || ''),
+    BYLINE_AR: esc(p.byline_ar || 'فريق تسهيل'),
+    BODY_AR: md(p.body_ar) }));
 }
 const cards = posts.map(p => `        <div class="card post-card">
           <h3>
             <a href="blog/${p.slug}.html">
-              <span class="lang-ar">${esc(p.title_ar)}</span>
-              <span class="lang-en">${esc(p.title_en)}</span>
+              ${esc(p.title_ar)}
             </a>
           </h3>
           <p>
-            <span class="lang-ar">${esc(p.summary_ar || '')}</span>
-            <span class="lang-en">${esc(p.summary_en || '')}</span>
+            ${esc(p.summary_ar || '')}
           </p>
           <span class="post-meta">
-            <span class="lang-ar">${esc(p.label_ar || '')}</span>
-            <span class="lang-en">${esc(p.label_en || '')}</span>
+            ${esc(p.label_ar || '')}
           </span>
         </div>
 `).join('\n');
