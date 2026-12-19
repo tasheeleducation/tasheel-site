@@ -56,7 +56,7 @@ for (const p of posts) {
         </section>` : '';
   fs.writeFileSync(`dist/blog/${p.slug}.html`, fill(postTpl, {
     HERO: p.image ? `<img class="post-hero" src="${imgSrc(p)}" alt="${esc(p.title_ar)}">` : '', RELATED: related,
-    TITLE_AR: esc(p.title_ar), DESC: esc(p.description || ''),
+    TITLE_AR: esc(p.title_ar), DESC: esc(p.description || ''), CANONICAL: 'https://tasheeleducation.netlify.app/blog/' + p.slug + '/',
     BYLINE_AR: esc(p.byline_ar || 'فريق تسهيل'),
     BODY_AR: md(p.body_ar) }));
 }
@@ -75,4 +75,8 @@ const cards = posts.map(p => `        <div class="card post-card">
         </div>
 `).join('\n');
 fs.writeFileSync('dist/blog.html', fill(fs.readFileSync('templates/blog.html', 'utf8'), { CARDS: cards }));
+const base = 'https://tasheeleducation.netlify.app';
+const urls = ['/', '/blog.html', '/services.html', '/about.html', '/contact.html', ...posts.map(p => '/blog/' + p.slug + '/')];
+fs.writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => '  <url><loc>' + base + u + '</loc></url>').join('\n') + '\n</urlset>\n');
+fs.writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + base + '/sitemap.xml\n');
 console.log('built', posts.length, 'posts');
