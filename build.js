@@ -90,6 +90,7 @@ for (const p of posts) {
     HERO: !illustrated && p.image ? `<img class="post-hero" src="${imgSrc(p)}" alt="${esc(p.title_ar)}">` : '', RELATED: related,
     TITLE_AR: esc(p.title_ar), META_TITLE_AR: esc(p.meta_title_ar || p.title_ar), DESC: esc(p.description || ''), CANONICAL: illustrated ? 'https://tasheeleducation.pages.dev/blog/' + p.slug : 'https://tasheeleducation.netlify.app/blog/' + p.slug + '/',
     BYLINE_AR: esc(p.byline_ar || 'فريق تسهيل'),
+    DOWNLOAD_CTA: p.download_url ? `<a class="guide-download" href="${esc(p.download_url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.2 11.8c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.7z"/></svg><span>${esc(p.download_label_ar || 'حمّل الدليل كاملًا مجانًا')}</span><span class="dl-arrow" aria-hidden="true">⬇</span></a>` : '',
     BODY_AR: illustrated ? reviewedArticle(p, imageURLs) : md(p.body_ar) }));
 }
 const cards = posts.map(p => `        <div class="card post-card">
