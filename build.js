@@ -48,7 +48,12 @@ const reviewedArticle = (p, sources) => p.illustrated_ar.map((b) => {
     if (!a || !sources[b.index]) throw new Error('Article image unavailable');
     return `          <figure style="margin:16px 0 25px" class="scholar-guide-figure"><img src="${esc(sources[b.index])}" alt="${esc(a.alt)}" width="${Number(a.width)}" height="${Number(a.height)}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px"></figure>`;
   }
-  if (b.kind === 'reel') return `          <aside class="scholar-guide-reel" aria-label="${esc(b.title)}" style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 14px;margin:0 0 24px;background:#ebf2fa;border-inline-start:4px solid #d8a238;border-radius:8px;color:#102e53"><strong>${esc(b.title)}</strong><span style="color:#526983;font-size:.9rem">${esc(b.note)}</span></aside>`;
+  if (b.kind === 'reel') {
+    const inner = `<strong>${esc(b.title)}</strong><span style="color:#526983;font-size:.9rem">${esc(b.note)}</span>`;
+    const style = 'display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 14px;margin:0 0 24px;background:#ebf2fa;border-inline-start:4px solid #d8a238;border-radius:8px;color:#102e53';
+    if (b.url) return `          <a class="scholar-guide-reel" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.title)} — شاهد على إنستغرام" style="${style};text-decoration:none">${inner}<span style="margin-inline-start:auto;font-weight:700;color:#0b5cad">▶ شاهد على إنستغرام</span></a>`;
+    return `          <aside class="scholar-guide-reel" aria-label="${esc(b.title)}" style="${style}">${inner}</aside>`;
+  }
   throw new Error('Unknown illustrated article block');
 }).join('\n');
 const pageTemplate = (tpl, p) => {
