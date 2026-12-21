@@ -28,6 +28,36 @@ function md(src) {
   }
   return out.join('\n\n');
 }
+
+// Render reviewed, structured illustrated articles without changing ordinary Markdown posts.
+const reviewedMedia = (p, index, asset) => {
+  const id = `${p.slug}-${index + 1}.webp`;
+  if (!/^[a-z0-9-]+\.webp$/.test(id)) throw new Error('Invalid article asset name');
+  const data = Buffer.from(asset.webp, 'base64');
+  if (data.length > 450000 || data.subarray(0,4).toString() !== 'RIFF' || data.subarray(8,12).toString() !== 'WEBP') throw new Error('Invalid article asset');
+  const dir = path.join('dist', 'assets', 'img', 'blog');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, id), data);
+  return '../assets/img/blog/' + id;
+};
+const reviewedArticle = (p, sources) => p.illustrated_ar.map((b) => {
+  if (b.kind === 'heading') return `          <h2>${esc(b.text)}</h2>`;
+  if (b.kind === 'paragraph') return `          <p>${inline(b.text)}</p>`;
+  if (b.kind === 'figure') {
+    const a = p.approved_images[b.index];
+    if (!a || !sources[b.index]) throw new Error('Article image unavailable');
+    return `          <figure style="margin:16px 0 25px" class="scholar-guide-figure"><img src="${esc(sources[b.index])}" alt="${esc(a.alt)}" width="${Number(a.width)}" height="${Number(a.height)}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px"></figure>`;
+  }
+  if (b.kind === 'reel') return `          <aside class="scholar-guide-reel" aria-label="${esc(b.title)}" style="display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 14px;margin:0 0 24px;background:#ebf2fa;border-inline-start:4px solid #d8a238;border-radius:8px;color:#102e53"><strong>${esc(b.title)}</strong><span style="color:#526983;font-size:.9rem">${esc(b.note)}</span></aside>`;
+  throw new Error('Unknown illustrated article block');
+}).join('\n');
+const pageTemplate = (tpl, p) => {
+  if (!p.illustrated_ar) return tpl;
+  return tpl.replaceAll('{{TITLE_AR}} | مدونة تسهيل', '{{META_TITLE_AR}}')
+    .replace(/\s*<div class="worksheet-cta">[\s\S]*?<\/div>/, '')
+    .replace('<article class="post">', '<article class="post scholar-guide" lang="ar" dir="rtl">');
+};
+
 const fill = (tpl, o) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => o[k] !== undefined ? o[k] : '');
 const copy = (from, to) => {
   const st = fs.statSync(from);
@@ -44,7 +74,9 @@ const postTpl = fs.readFileSync('templates/post.html', 'utf8');
 const imgSrc = p => p.image ? '../' + String(p.image).replace(/^\//, '') : '';
 const icon = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500z"/><path d="M4 20.500A2.500 2.500 0 0 0 6.500 23H20v-5"/></svg>';
 for (const p of posts) {
-  const others = posts.filter(o => o.slug !== p.slug).slice(0, 3);
+  const illustrated = Array.isArray(p.illustrated_ar);
+  const imageURLs = illustrated ? p.approved_images.map((asset, i) => reviewedMedia(p, i, asset)) : [];
+  const others = illustrated ? p.related_slugs.map(slug => posts.find(o => o.slug === slug)).filter(Boolean) : posts.filter(o => o.slug !== p.slug && !o.illustrated_ar).slice(0, 3);
   const related = others.length ? `<section class="related">
           <h2>اقرأ أيضاً</h2>
           <div class="related-grid">
@@ -54,11 +86,11 @@ for (const p of posts) {
             </a>`).join('\n') + `
           </div>
         </section>` : '';
-  fs.writeFileSync(`dist/blog/${p.slug}.html`, fill(postTpl, {
-    HERO: p.image ? `<img class="post-hero" src="${imgSrc(p)}" alt="${esc(p.title_ar)}">` : '', RELATED: related,
-    TITLE_AR: esc(p.title_ar), DESC: esc(p.description || ''), CANONICAL: 'https://tasheeleducation.netlify.app/blog/' + p.slug + '/',
+  fs.writeFileSync(`dist/blog/${p.slug}.html`, fill(pageTemplate(postTpl, p), {
+    HERO: !illustrated && p.image ? `<img class="post-hero" src="${imgSrc(p)}" alt="${esc(p.title_ar)}">` : '', RELATED: related,
+    TITLE_AR: esc(p.title_ar), META_TITLE_AR: esc(p.meta_title_ar || p.title_ar), DESC: esc(p.description || ''), CANONICAL: illustrated ? 'https://tasheeleducation.pages.dev/blog/' + p.slug : 'https://tasheeleducation.netlify.app/blog/' + p.slug + '/',
     BYLINE_AR: esc(p.byline_ar || 'فريق تسهيل'),
-    BODY_AR: md(p.body_ar) }));
+    BODY_AR: illustrated ? reviewedArticle(p, imageURLs) : md(p.body_ar) }));
 }
 const cards = posts.map(p => `        <div class="card post-card">
           <h3>
@@ -76,7 +108,7 @@ const cards = posts.map(p => `        <div class="card post-card">
 `).join('\n');
 fs.writeFileSync('dist/blog.html', fill(fs.readFileSync('templates/blog.html', 'utf8'), { CARDS: cards }));
 const base = 'https://tasheeleducation.netlify.app';
-const urls = ['/', '/blog.html', '/services.html', '/about.html', '/contact.html', ...posts.map(p => '/blog/' + p.slug + '/')];
+const urls = ['/', '/blog.html', '/services.html', '/about.html', '/contact.html', ...posts.filter(p => !p.illustrated_ar).map(p => '/blog/' + p.slug + '/')];
 fs.writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(u => '  <url><loc>' + base + u + '</loc></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + base + '/sitemap.xml\n');
 console.log('built', posts.length, 'posts');
