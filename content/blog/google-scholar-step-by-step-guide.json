@@ -90,7 +90,9 @@
     {
       "kind": "reel",
       "title": "ريلز ٢ | مقالات ذات صلة",
-      "note": "٢٦ ثانية · موضع الفيديو"
+      "note": "٢٦ ثانية",
+      "url": "https://www.instagram.com/reel/DhMa9O3P2Oe/",
+      "cover": "scholar-reel-related-cover.jpg"
     },
     {
       "kind": "heading",
@@ -128,7 +130,8 @@
       "kind": "reel",
       "title": "ريلز ١ | الاقتباس",
       "note": "٢٧ ثانية",
-      "url": "https://www.instagram.com/reel/DhN_ADkurMA/"
+      "url": "https://www.instagram.com/reel/DhN_ADkurMA/",
+      "cover": "scholar-reel-cite-cover.jpg"
     },
     {
       "kind": "heading",

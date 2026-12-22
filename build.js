@@ -51,7 +51,8 @@ const reviewedArticle = (p, sources) => p.illustrated_ar.map((b) => {
   if (b.kind === 'reel') {
     const inner = `<strong>${esc(b.title)}</strong><span style="color:#526983;font-size:.9rem">${esc(b.note)}</span>`;
     const style = 'display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 14px;margin:0 0 24px;background:#ebf2fa;border-inline-start:4px solid #d8a238;border-radius:8px;color:#102e53';
-    if (b.url) return `          <a class="scholar-guide-reel" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.title)} — شاهد على إنستغرام" style="${style};text-decoration:none">${inner}<span style="margin-inline-start:auto;font-weight:700;color:#0b5cad">▶ شاهد على إنستغرام</span></a>`;
+    if (b.url && b.cover) return `          <a class="scholar-guide-reel" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.title)}" style="position:relative;display:block;width:min(220px,60vw);margin:0 auto 24px;border-radius:14px;overflow:hidden;text-decoration:none"><img src="../assets/img/blog/${esc(b.cover)}" alt="${esc(b.title)}" width="1080" height="1920" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"><span aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="width:56px;height:56px;border-radius:50%;background:rgba(16,46,83,.72);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;padding-inline-start:4px">▶</span></span></a>`;
+    if (b.url) return `          <a class="scholar-guide-reel" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.title)}" style="${style};text-decoration:none">${inner}</a>`;
     return `          <aside class="scholar-guide-reel" aria-label="${esc(b.title)}" style="${style}">${inner}</aside>`;
   }
   throw new Error('Unknown illustrated article block');
